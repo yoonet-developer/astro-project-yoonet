@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const monthlyEvents = [
+  "Birthday Blowouts — Your special day is our special day",
+  "Team Building Adventures — From beach outings to escape rooms",
+  "Holiday Parties — Christmas, New Year, and everything in between",
+  "Achievement Celebrations — Promotions, certifications, client wins",
+  "Friday Chill Sessions — Wind down with games and snacks"
+];
+
+const annualEvents = [
+  "Yoonet Anniversary Week — A full week of activities and surprises",
+  "Summer Outing — All-expenses-paid team vacation",
+  "Sports Fest — Basketball, volleyball, e-sports tournaments",
+  "Talent Show — Showcase your hidden skills",
+  "Year-End Party — The celebration Balanga talks about"
+];
+
+const csrInitiatives = {
+  education: [
+    "Annual school supply drives for Balanga public schools",
+    "Reading programs at local elementary schools",
+    "Tech skills workshops for out-of-school youth",
+    "BPSU scholarship program funding"
+  ],
+  environment: [
+    "Monthly coastal cleanups at Bataan beaches",
+    "Tree planting initiatives in partnership with DENR",
+    "Office recycling and waste reduction programs",
+    "Shift to renewable energy sources"
+  ],
+  community: [
+    "Free English classes for Balanga residents",
+    "Senior citizen tech literacy programs",
+    "Support for local MSMEs through skills sharing",
+    "Disaster relief rapid response team"
+  ]
+};
+---
+
+<BaseLayout title="The YOOlife - Life at Yoonet PH">
+  <div class="page">
+    <h1>The YOOlife: Where Work Meets Happiness</h1>
+    <p class="subtitle">Experience a workplace culture that celebrates success, supports growth, and never forgets to have fun</p>
+    
+    <section class="content-section">
+      <h2>This Isn't Just a Job — It's a Lifestyle</h2>
+      <p>Welcome to The YOOlife, where Monday mornings don't suck, colleagues become friends, and company parties are actually fun. We've built something special here in Balanga — a workplace where you can be yourself, grow professionally, and still have energy for life after 5 PM.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Our Culture in Action</h2>
+      
+      <div class="culture-subsection">
+        <h3>Monthly Celebrations That Matter</h3>
+        <ul>
+          {monthlyEvents.map((event) => (
+            <li>{event}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="culture-subsection">
+        <h3>Annual Highlights</h3>
+        <ul>
+          {annualEvents.map((event) => (
+            <li>{event}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Employee Spotlights</h2>
+      
+      <div class="spotlight-card framed">
+        <h3>Rising Star: Jennifer Mendoza</h3>
+        <p><strong>From Intern to Account Manager in 18 Months</strong></p>
+        <blockquote>
+          "I joined Yoonet as a nervous intern fresh from BPSU. The mentorship I received was incredible — my supervisor spent hours teaching me not just the job, but the industry. Now I'm managing my own team and mentoring new hires myself. The growth here is real!"
+        </blockquote>
+      </div>
+
+      <div class="spotlight-card framed">
+        <h3>Team Excellence: Customer Success Squad</h3>
+        <p><strong>Zero Client Churn for 12 Consecutive Months</strong></p>
+        <blockquote>
+          "Our secret? We genuinely care about each other and our clients. When someone's struggling, we jump in to help. When someone succeeds, we all celebrate. This isn't forced teamwork — it's natural when you actually like the people you work with."
+        </blockquote>
+      </div>
+
+      <div class="spotlight-card framed">
+        <h3>Long-Service Champion: Robert Garcia</h3>
+        <p><strong>10 Years and Counting</strong></p>
+        <blockquote>
+          "I've had offers from bigger BPOs in Manila, but why would I leave? Here, the owners know my kids' names, I can bike to work, and I'm building something meaningful for Balanga. Plus, the work-life balance is real — I coach little league on weekends!"
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Community Involvement</h2>
+      <h3>Yoonet Cares: Our CSR Initiatives</h3>
+      
+      <div class="csr-category">
+        <h4>📚 Education Support</h4>
+        <ul>
+          {csrInitiatives.education.map((initiative) => (
+            <li>{initiative}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="csr-category">
+        <h4>🌱 Environmental Action</h4>
+        <ul>
+          {csrInitiatives.environment.map((initiative) => (
+            <li>{initiative}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="csr-category">
+        <h4>🤝 Community Development</h4>
+        <ul>
+          {csrInitiatives.community.map((initiative) => (
+            <li>{initiative}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section framed">
+      <h2>The Scholarship Program</h2>
+      <h3>Your Education, Our Investment</h3>
+      
+      <p>Through our partnership with Bataan Peninsula State University, we're creating pathways from classroom to career:</p>
+      
+      <div class="scholarship-details">
+        <div class="scholarship-section">
+          <h4>For Current Students:</h4>
+          <ul>
+            <li>Tuition fee assistance</li>
+            <li>Book and supplies allowance</li>
+            <li>Flexible work schedules during exam periods</li>
+            <li>Guaranteed employment upon graduation</li>
+            <li>Mentorship from senior staff</li>
+          </ul>
+        </div>
+
+        <div class="scholarship-section">
+          <h4>For Employees:</h4>
+          <ul>
+            <li>Continuing education support</li>
+            <li>Professional certification funding</li>
+            <li>Graduate studies assistance</li>
+            <li>Study leave provisions</li>
+            <li>Academic achievement bonuses</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="scholarship-stats">
+        <h4>Success Stories:</h4>
+        <ul>
+          <li>50+ scholars graduated and employed</li>
+          <li>85% scholarship recipients still with Yoonet</li>
+          <li>15 scholars promoted to leadership roles</li>
+        </ul>
+      </div>
+
+      <p style="text-align: center; margin-top: 30px;">
+        <a href="/contact/" class="button button--primary">Apply for Scholarship →</a>
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Balanga Connection</h2>
+      <h3>Proudly Balanga, Purposefully Local</h3>
+      
+      <p>We're not just in Balanga — we're part of Balanga:</p>
+      
+      <ul>
+        <li><strong>Local Hiring Priority</strong> — 90% of our team from Bataan</li>
+        <li><strong>Vendor Partnerships</strong> — Supporting local suppliers and services</li>
+        <li><strong>City Development</strong> — Active member of Balanga Business District</li>
+        <li><strong>Cultural Preservation</strong> — Participating in and sponsoring local festivals</li>
+        <li><strong>Economic Impact</strong> — ₱30M+ annual contribution to local economy</li>
+      </ul>
+      
+      <p style="margin-top: 20px;">
+        <a href="https://balanga.gov.ph" target="_blank">Visit Balanga.gov.ph →</a>
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Photo Gallery</h2>
+      <p>[Interactive gallery showcasing team events, celebrations, office life, CSR activities]</p>
+      <div class="gallery-placeholder framed" style="padding: 40px; text-align: center;">
+        <p>Photo gallery coming soon!</p>
+        <p>Follow us on social media for the latest photos and updates.</p>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Video Testimonials</h2>
+      <p>[Employee video stories about life at Yoonet]</p>
+      <div class="video-placeholder framed" style="padding: 40px; text-align: center;">
+        <p>Video testimonials coming soon!</p>
+        <p>Real stories from real employees about their Yoonet journey.</p>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .culture-subsection {
+      margin: 30px 0;
+    }
+
+    .culture-subsection h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .spotlight-card {
+      margin: 30px 0;
+      padding: 25px;
+    }
+
+    .spotlight-card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .spotlight-card blockquote {
+      margin: 15px 0 0 0;
+      padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      font-style: italic;
+    }
+
+    .csr-category {
+      margin: 30px 0;
+    }
+
+    .csr-category h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .scholarship-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+
+    .scholarship-section h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .scholarship-stats {
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px dotted var(--accent);
+    }
+
+    .scholarship-stats h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+  </style>
+</BaseLayout>

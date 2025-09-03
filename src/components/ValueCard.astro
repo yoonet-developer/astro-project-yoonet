@@ -1,0 +1,15 @@
+---
+export interface Props {
+  emoji: string;
+  title: string;
+  description: string;
+}
+
+const { emoji, title, description } = Astro.props;
+---
+
+<div class="value-card">
+  <span class="value-emoji">{emoji}</span>
+  <h3 class="value-title">{title}</h3>
+  <p class="value-description">{description}</p>
+</div>

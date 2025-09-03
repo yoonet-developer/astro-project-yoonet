@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import StatsGrid from '../components/StatsGrid.astro';
+import ValueCard from '../components/ValueCard.astro';
+
+const stats = [
+  { number: "15+", label: "Years", description: "Family-owned, serving ANZ clients since 2009" },
+  { number: "90+", label: "Strong", description: "Growing team of dedicated professionals" },
+  { number: "95%", label: "Retention", description: "Our people stay because they love it here" },
+  { number: "100%", label: "Local", description: "Proudly investing in Balanga's future" },
+  { number: "2", label: "Countries", description: "Exclusive focus on Australia & New Zealand markets" },
+  { number: "5-Day", label: "Week", description: "Because work-life balance is real" }
+];
+
+const values = [
+  { emoji: "🏠", title: "Family First", description: "Your family matters. Need to attend your child's graduation? Go. Family emergency? We understand." },
+  { emoji: "🤝", title: "Together, We Win", description: "No one succeeds alone here. When you join Yoonet, you join a team that celebrates together." },
+  { emoji: "💬", title: "Speak From The Heart", description: "Honest communication builds trust. Share your ideas, voice your concerns, speak up in meetings." },
+  { emoji: "📈", title: "We Strive Daily", description: "Excellence isn't about perfection — it's about getting better every day." },
+  { emoji: "🌍", title: "Respect Each Other & The Earth", description: "Diversity makes us stronger. Environmental responsibility guides our choices." },
+  { emoji: "✨", title: "No Ego, No Yabang", description: "Leave the corporate attitude at the door. Here, managers eat lunch with agents." },
+  { emoji: "🔥", title: "Live with Passion", description: "Love what you do, or find something you love doing. Work should energise you, not drain you." }
+];
+
+const testimonials = [
+  {
+    quote: "I started as a BPSU scholar in 2019. Today, I'm a Team Lead managing accounts worth millions. Yoonet didn't just give me a job; they gave me a career path I never imagined possible in Balanga.",
+    author: "Maria Santos",
+    role: "Senior Team Lead"
+  },
+  {
+    quote: "When my father got sick, Yoonet gave me flexible hours to care for him without losing my position. That's when I knew this wasn't just another call centre — this was family.",
+    author: "John Reyes",
+    role: "Account Specialist"
+  },
+  {
+    quote: "I thought I'd have to move to Metro Manila for real opportunities. Yoonet proved me wrong. I'm handling international clients and earning competitive wages right here in my hometown.",
+    author: "Angela Cruz",
+    role: "Client Success Manager"
+  }
+];
+
+const benefits = [
+  {
+    category: "Work-Life Balance",
+    items: ["5-Day Work Week", "Flexible Scheduling", "Work From Home Options", "Paid Time Off"]
+  },
+  {
+    category: "Financial Security",
+    items: ["Competitive Salaries", "Performance Bonuses", "13th Month Pay", "Rice Allowance", "Transportation Support"]
+  },
+  {
+    category: "Health & Wellness",
+    items: ["HMO from Day One", "Extended Dependent Coverage", "Mental Health Support", "Annual Health Checks", "Wellness Programs"]
+  },
+  {
+    category: "Career Development",
+    items: ["Free Skills Training", "Leadership Development", "International Certifications", "University Scholarship Program", "Mentorship Program"]
+  }
+];
+
+const openPositions = [
+  { title: "Administrative Assistant", client: "AU Beauty & Retail Client", link: "/careers#admin-assistant" },
+  { title: "Accounting Support Specialist", client: "NZ Professional Services", link: "/careers#accounting-support" },
+  { title: "Customer Success Representative", client: "E-commerce Accounts", link: "/careers#customer-success" },
+  { title: "Digital Marketing Coordinator", client: "Multiple Clients", link: "/careers#digital-marketing" }
+];
+---
+
+<BaseLayout title="Yoonet PH - Connecting Filipinos With The World">
+  <HeroSection 
+    headline="Connecting Filipinos With The World"
+    subheadline="Join Bataan's most awesome BPO — family-owned, yabang-free, and building real careers with purpose since 2015."
+    ctaButtons={[
+      { text: "View Open Positions", href: "/careers/", primary: true },
+      { text: "Start Your Journey", href: "/contact/" }
+    ]}
+  />
+
+  <section class="intro-section">
+    <h2>Your Career Starts Here in Balanga</h2>
+    <p>Yoonet is more than just another BPO. We're a proudly New Zealand family-owned company that's called Balanga, Bataan home for over 10 years. We specialise in connecting talented Filipinos with businesses across Australia and New Zealand, creating pathways to meaningful international careers right here in your hometown.</p>
+    <p>Unlike the mega-BPOs in Manila, we keep things personal. No corporate politics. No endless hierarchies. Just real opportunities for real people who want to grow professionally while staying close to family and community.</p>
+    <p class="tagline"><strong>We're not too big. Not too small. Maybe for you, we're just right!</strong></p>
+  </section>
+
+  <section class="stats-section">
+    <h2>Stats That Matter</h2>
+    <StatsGrid stats={stats} />
+  </section>
+
+  <section class="values-section">
+    <h2>Our Core Values</h2>
+    <p class="values-intro"><strong>People First, Always</strong></p>
+    <p>At Yoonet, these aren't just words on a wall — they're how we live and work every day:</p>
+    <div class="values-grid">
+      {values.map((value) => (
+        <ValueCard {...value} />
+      ))}
+    </div>
+  </section>
+
+  <section class="different-section framed">
+    <h2>Why Yoonet is Different</h2>
+    <h3>Not Your Typical BPO Experience</h3>
+    
+    <div class="differences-grid">
+      <div class="difference-item">
+        <h4>🏢 Boutique Size, Big Opportunities</h4>
+        <p>Small enough to know your name, large enough to offer real career growth. Our size means faster promotions, diverse role exposure, and direct access to leadership.</p>
+      </div>
+      
+      <div class="difference-item">
+        <h4>🇳🇿 Direct ANZ Client Exposure</h4>
+        <p>Work directly with Australian and New Zealand businesses. No third-party accounts. Build real relationships with clients who value your contribution.</p>
+      </div>
+      
+      <div class="difference-item">
+        <h4>📚 BPSU Partnership Program</h4>
+        <p>Through our memorandum of agreement with Bataan Peninsula State University, we offer scholarship opportunities and guaranteed career paths for qualified students.</p>
+      </div>
+      
+      <div class="difference-item">
+        <h4>🏛️ City of Balanga Endorsed</h4>
+        <p>As an officially recognised partner of Balanga City, we're committed to creating quality employment and contributing to our community's growth.</p>
+      </div>
+      
+      <div class="difference-item">
+        <h4>💰 Transparent Career Progression</h4>
+        <p>Know exactly what it takes to advance. Clear promotion criteria, regular performance reviews, and salary increases based on merit, not politics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <h2>Benefits That Actually Matter</h2>
+    <p><strong>Work-Life Balance, Guaranteed</strong></p>
+    
+    <div class="benefits-grid">
+      {benefits.map((benefit) => (
+        <div class="benefit-category">
+          <h3>{benefit.category}</h3>
+          <ul>
+            {benefit.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="testimonials-section">
+    <h2>Employee Testimonials</h2>
+    
+    <div class="testimonials-grid">
+      {testimonials.map((testimonial) => (
+        <div class="testimonial-card framed">
+          <blockquote>"{testimonial.quote}"</blockquote>
+          <cite>
+            <strong>— {testimonial.author}</strong>, {testimonial.role}
+          </cite>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="positions-preview">
+    <h2>Current Open Positions Preview</h2>
+    
+    <div class="positions-list">
+      {openPositions.map((position) => (
+        <div class="position-item">
+          <a href={position.link}>
+            <strong>{position.title}</strong> — {position.client}
+          </a>
+        </div>
+      ))}
+    </div>
+    
+    <div class="positions-cta">
+      <a href="/careers/" class="button button--primary">View All Positions →</a>
+    </div>
+  </section>
+
+  <section class="community-section">
+    <h2>Community Spotlight</h2>
+    
+    <div class="community-grid">
+      <div class="community-item framed">
+        <h3>Employee of the Month</h3>
+        <p>[Featured employee photo and story]</p>
+      </div>
+      
+      <div class="community-item framed">
+        <h3>Balanga Business of the Month</h3>
+        <p>Partnering with Balanga Business District to celebrate local excellence</p>
+      </div>
+    </div>
+    
+    <div class="training-preview">
+      <h3>Upcoming Training Programs</h3>
+      <ul>
+        <li>Excel Mastery Workshop — Feb 15</li>
+        <li>Business Communication Skills — Feb 22</li>
+        <li>Introduction to Digital Marketing — Mar 1</li>
+      </ul>
+      <a href="/resources#training">See Full Training Calendar →</a>
+    </div>
+  </section>
+
+  <section class="cta-section framed">
+    <h2>Ready to Start Your Yoonet Journey?</h2>
+    <p>Join a company that values your growth, respects your life outside work, and builds careers that last.</p>
+    <div class="cta-buttons">
+      <a href="/careers/" class="button button--primary">Apply Now</a>
+      <a href="/contact/" class="button">Chat with Recruitment</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,344 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const milestones = [
+  { year: "2009", event: "Yoonet founded in New Zealand with a vision to connect talent globally" },
+  { year: "2013", event: "Established Philippines operations in Balanga, Bataan" },
+  { year: "2015", event: "Moved to current office, expanded to 30+ employees" },
+  { year: "2018", event: "Partnership with Bataan Peninsula State University established" },
+  { year: "2020", event: "Successfully transitioned to hybrid work model during pandemic" },
+  { year: "2022", event: "Received City of Balanga Business Excellence Award" },
+  { year: "2023", event: "Expanded to 90+ employees, launched scholarship program" },
+  { year: "2024", event: "Celebrating 15 years of service, 10+ years in Balanga" }
+];
+
+const leadership = [
+  {
+    name: "James Mitchell",
+    role: "Chief Executive Officer",
+    bio: "New Zealand native with 20+ years in BPO industry. Believes in building careers, not just filling seats."
+  },
+  {
+    name: "Sarah Mitchell",
+    role: "Chief Operations Officer",
+    bio: "Passionate about creating positive workplace cultures. Champion of work-life balance and employee development."
+  },
+  {
+    name: "Maria Santos",
+    role: "Philippines Country Manager",
+    bio: "Started as a CSR in 2015, now leads our Philippine operations. Living proof of Yoonet's growth opportunities."
+  },
+  {
+    name: "John Reyes",
+    role: "Head of Human Resources",
+    bio: "Balanga local dedicated to creating opportunities for fellow Bataeños. Architect of our scholarship program."
+  }
+];
+
+const awards = [
+  "City of Balanga Business Excellence Award 2022",
+  "Best Workplace Culture - BPO Industry Awards 2021",
+  "Top Employer in Bataan 2020-2023",
+  "CSR Champion - Philippine Business for Social Progress 2023",
+  "ISO 27001 Certified for Information Security"
+];
+---
+
+<BaseLayout title="About Yoonet PH">
+  <div class="page">
+    <h1>About Yoonet Philippines</h1>
+    
+    <section class="about-section">
+      <h2>Our Story</h2>
+      <p>
+        Founded in 2009 in New Zealand, Yoonet began with a simple mission: to connect talented individuals with meaningful work opportunities across the globe. What started as a small family business has grown into a trusted partner for Australian and New Zealand companies seeking exceptional Filipino talent.
+      </p>
+      
+      <p>
+        In 2013, we established our Philippine operations in Balanga, Bataan — a deliberate choice that reflects our values. While others rushed to Manila's crowded business districts, we saw opportunity in Balanga's educated workforce, strong community values, and quality of life. This decision has proven transformative, not just for our business, but for hundreds of families in Bataan.
+      </p>
+      
+      <p>
+        Today, with over 90 dedicated professionals, we're proud to be Balanga's premier BPO, offering world-class services while maintaining the family atmosphere that defines us. We're not trying to be the biggest BPO in the Philippines — we're focused on being the best place to build a career in Bataan.
+      </p>
+    </section>
+
+    <section class="about-section">
+      <h2>Our Mission</h2>
+      <div class="mission-statement framed">
+        <p>
+          <strong>To create meaningful career opportunities for Filipinos by connecting them with Australian and New Zealand businesses, while fostering a workplace culture that values family, growth, and community.</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Our Vision</h2>
+      <div class="vision-statement framed">
+        <p>
+          <strong>To be the employer of choice in Bataan, known for transforming lives through sustainable careers, exceptional client service, and unwavering commitment to our local community.</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Company Milestones</h2>
+      
+      <div class="timeline">
+        {milestones.map((milestone) => (
+          <div class="timeline-item">
+            <div class="timeline-year">{milestone.year}</div>
+            <div class="timeline-event">{milestone.event}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Leadership Team</h2>
+      
+      <div class="leadership-grid">
+        {leadership.map((leader) => (
+          <div class="leader-card framed">
+            <h3>{leader.name}</h3>
+            <p class="leader-role">{leader.role}</p>
+            <p>{leader.bio}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>What Sets Us Apart</h2>
+      
+      <div class="differentiators">
+        <div class="diff-item">
+          <h3>🏠 Family-Owned, Family-Run</h3>
+          <p>As a family business, we understand the importance of work-life balance. Our policies reflect real family values, not corporate rhetoric.</p>
+        </div>
+        
+        <div class="diff-item">
+          <h3>🎯 Exclusive ANZ Focus</h3>
+          <p>We specialise exclusively in Australian and New Zealand markets, allowing us to develop deep cultural understanding and stronger client relationships.</p>
+        </div>
+        
+        <div class="diff-item">
+          <h3>📍 Proudly Provincial</h3>
+          <p>Our Balanga location isn't a cost-cutting measure — it's a commitment to proving that world-class service can come from anywhere in the Philippines.</p>
+        </div>
+        
+        <div class="diff-item">
+          <h3>📈 Growth Without Ego</h3>
+          <p>We've grown steadily for 15 years without losing our soul. No yabang, no politics, just good people doing great work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Awards & Recognition</h2>
+      
+      <ul class="awards-list">
+        {awards.map((award) => (
+          <li>{award}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>Our Commitment to Balanga</h2>
+      
+      <p>
+        Yoonet isn't just located in Balanga — we're invested in Balanga. Through our scholarship programs, local hiring initiatives, and community partnerships, we're helping build a future where young Bataeños don't have to leave home to build successful careers.
+      </p>
+      
+      <div class="commitment-stats">
+        <div class="stat">
+          <div class="stat-number">90%</div>
+          <div class="stat-label">Local Hire Rate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">₱30M+</div>
+          <div class="stat-label">Annual Economic Impact</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Scholars Supported</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100+</div>
+          <div class="stat-label">Families Impacted</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Looking Forward</h2>
+      
+      <p>
+        As we celebrate 15 years in business and over a decade in Balanga, we're more committed than ever to our mission. We're expanding our training programs, deepening our community partnerships, and continuing to prove that the best BPO experience doesn't require a Manila address.
+      </p>
+      
+      <p>
+        The future of work is changing, and we're changing with it — but our core values remain constant. People first. Family always. Balanga forever.
+      </p>
+    </section>
+
+    <section class="about-section" style="text-align: center;">
+      <h2>Join Our Story</h2>
+      <p>Ready to be part of something special?</p>
+      <div style="margin-top: 30px;">
+        <a href="/careers/" class="button button--primary">View Careers</a>
+        <a href="/contact/" class="button" style="margin-left: 20px;">Contact Us</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .about-section {
+    margin: 40px 0;
+  }
+
+  .about-section h2 {
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .mission-statement,
+  .vision-statement {
+    padding: 25px;
+    margin: 20px 0;
+  }
+
+  .mission-statement p,
+  .vision-statement p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .timeline {
+    margin: 30px 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    margin: 20px 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .timeline-year {
+    color: var(--accent);
+    font-weight: bold;
+    min-width: 60px;
+    margin-right: 20px;
+  }
+
+  .timeline-event {
+    flex: 1;
+  }
+
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+  }
+
+  .leader-card {
+    padding: 20px;
+  }
+
+  .leader-card h3 {
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .leader-role {
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .differentiators {
+    margin: 30px 0;
+  }
+
+  .diff-item {
+    margin: 30px 0;
+  }
+
+  .diff-item h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .awards-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .awards-list li {
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--accent);
+    position: relative;
+    padding-left: 25px;
+  }
+
+  .awards-list li::before {
+    content: "🏆";
+    position: absolute;
+    left: 0;
+  }
+
+  .awards-list li:last-child {
+    border-bottom: none;
+  }
+
+  .commitment-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+    text-align: center;
+  }
+
+  .stat {
+    padding: 20px;
+    border: 1px solid var(--accent);
+  }
+
+  .stat-number {
+    font-size: 2rem;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .timeline-item {
+      flex-direction: column;
+    }
+
+    .timeline-year {
+      margin-bottom: 10px;
+    }
+
+    .leadership-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .commitment-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

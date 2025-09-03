@@ -1,0 +1,391 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = {
+  jobSeekers: [
+    {
+      question: "Can I apply in person?",
+      answer: "Absolutely! Walk-ins are welcome Monday-Friday, 9 AM - 5 PM. Bring your resume and valid ID."
+    },
+    {
+      question: "How quickly will I hear back after applying?",
+      answer: "We respond to all applications within 24-48 hours, whether it's good news or not. No ghosting here."
+    },
+    {
+      question: "Do you accept career shifters?",
+      answer: "Yes! About 40% of our team came from different industries. We value diverse backgrounds."
+    },
+    {
+      question: "Is there a referral program?",
+      answer: "Yes! Employees can earn ₱5,000 for successful referrals who stay for 6 months."
+    }
+  ],
+  partners: [
+    {
+      question: "Do you work with businesses outside ANZ?",
+      answer: "Currently, we specialise in Australian and New Zealand markets to maintain service excellence."
+    },
+    {
+      question: "Can you handle specialised industries?",
+      answer: "Yes, we have experience in retail, e-commerce, professional services, healthcare, and more."
+    },
+    {
+      question: "What's your minimum team size?",
+      answer: "We work with businesses needing 1 to 50+ remote staff members."
+    }
+  ]
+};
+
+const transportRoutes = {
+  fromManila: "Victory Liner or Genesis bus to Balanga Terminal. Take tricycle to our office (5 minutes).",
+  fromOlongapo: "Take any Balanga-bound jeepney to City Hall. Walk 5 minutes to our office.",
+  local: "Routes 1, 3, and 5 pass by our building. Look for the green Yoonet signage."
+};
+---
+
+<BaseLayout title="Contact - Yoonet PH">
+  <div class="page">
+    <h1>Let's Start a Conversation</h1>
+    <p class="subtitle">Whether you're ready to apply or just exploring options, we're here to help</p>
+
+    <section class="content-section">
+      <h2>Contact Information</h2>
+      
+      <div class="contact-info">
+        <div class="contact-method">
+          <h3>📍 Visit Us</h3>
+          <p><strong>Yoonet Philippines Office</strong></p>
+          <p>123 Capitol Drive, Barangay San Jose</p>
+          <p>Balanga City, Bataan 2100</p>
+          <p>Philippines</p>
+          <p style="margin-top: 10px;">
+            <em>Located in the heart of Balanga, easily accessible by public transport</em>
+          </p>
+          <a href="https://maps.google.com" target="_blank">View on Google Maps →</a>
+        </div>
+        
+        <div class="contact-method">
+          <h3>📞 Call Us</h3>
+          <p><strong>Recruitment Hotline:</strong></p>
+          <p><a href="tel:+639123456789">+63 912 345 6789</a></p>
+          <p><strong>General Inquiries:</strong></p>
+          <p><a href="tel:+639198765432">+63 919 876 5432</a></p>
+          <p style="margin-top: 10px;">
+            <em>Monday-Friday, 8 AM - 6 PM PHT</em>
+          </p>
+        </div>
+        
+        <div class="contact-method">
+          <h3>✉️ Email Us</h3>
+          <p><strong>Careers:</strong></p>
+          <p><a href="mailto:careers@yoonet.com.ph">careers@yoonet.com.ph</a></p>
+          <p><strong>General:</strong></p>
+          <p><a href="mailto:info@yoonet.com.ph">info@yoonet.com.ph</a></p>
+          <p><strong>Partnerships:</strong></p>
+          <p><a href="mailto:partnerships@yoonet.com.ph">partnerships@yoonet.com.ph</a></p>
+        </div>
+        
+        <div class="contact-method">
+          <h3>🌐 Connect on Social Media</h3>
+          <p><a href="https://facebook.com/YoonetPH" target="_blank">Facebook</a></p>
+          <p><a href="https://linkedin.com/company/yoonetph" target="_blank">LinkedIn</a></p>
+          <p><a href="https://instagram.com/YoonetPH" target="_blank">Instagram</a></p>
+          <p style="margin-top: 10px;">
+            <em>@YoonetPH</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section framed">
+      <h2>Quick Contact Form</h2>
+      <h3>Have a Question? We're Here to Help!</h3>
+      
+      <form class="contact-form">
+        <div class="form-group">
+          <label for="contact-name">Name *</label>
+          <input type="text" id="contact-name" name="name" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-email">Email *</label>
+          <input type="email" id="contact-email" name="email" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-phone">Phone Number *</label>
+          <input type="tel" id="contact-phone" name="phone" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-subject">Subject *</label>
+          <select id="contact-subject" name="subject" required>
+            <option value="">Select a topic...</option>
+            <option value="career">Career Inquiry</option>
+            <option value="partnership">Partnership Opportunity</option>
+            <option value="general">General Question</option>
+            <option value="scholarship">Scholarship Program</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-message">Message *</label>
+          <textarea id="contact-message" name="message" rows="6" required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-method">Preferred Contact Method</label>
+          <select id="contact-method" name="contactMethod">
+            <option value="either">Either</option>
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact-time">Best Time to Contact</label>
+          <select id="contact-time" name="contactTime">
+            <option value="anytime">Anytime</option>
+            <option value="morning">Morning (8 AM - 12 PM)</option>
+            <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+            <option value="evening">Evening (5 PM - 8 PM)</option>
+          </select>
+        </div>
+        
+        <div class="form-submit">
+          <button type="submit" class="button button--primary">Submit</button>
+        </div>
+      </form>
+      
+      <p style="text-align: center; margin-top: 20px;">
+        <em>We respond to all inquiries within 24 hours</em>
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+      
+      <div class="faq-container">
+        <h3>For Job Seekers</h3>
+        {faqs.jobSeekers.map((faq) => (
+          <div class="faq-item">
+            <p class="faq-question">{faq.question}</p>
+            <p class="faq-answer">{faq.answer}</p>
+          </div>
+        ))}
+        
+        <h3 style="margin-top: 40px;">For Partners & Clients</h3>
+        {faqs.partners.map((faq) => (
+          <div class="faq-item">
+            <p class="faq-question">{faq.question}</p>
+            <p class="faq-answer">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Office Hours & Directions</h2>
+      
+      <div class="office-info framed">
+        <h3>Recruitment Office Hours</h3>
+        <ul>
+          <li>Monday-Friday: 9:00 AM - 5:00 PM</li>
+          <li>Saturday: By appointment only</li>
+          <li>Sunday: Closed</li>
+          <li>Holidays: Check our Facebook page</li>
+        </ul>
+        
+        <h3 style="margin-top: 30px;">How to Get Here</h3>
+        
+        <h4>By Public Transport:</h4>
+        <ul>
+          <li><strong>From Manila:</strong> {transportRoutes.fromManila}</li>
+          <li><strong>From Olongapo:</strong> {transportRoutes.fromOlongapo}</li>
+          <li><strong>Local jeepney routes:</strong> {transportRoutes.local}</li>
+        </ul>
+        
+        <h4>By Private Vehicle:</h4>
+        <ul>
+          <li>Free parking available</li>
+          <li>Motorcycle parking provided</li>
+          <li>Look for the green Yoonet building near City Hall</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Live Chat</h2>
+      <div class="chat-placeholder framed" style="padding: 40px; text-align: center;">
+        <p><strong>💬 Chat Widget</strong></p>
+        <p>Available Monday-Friday, 8 AM - 6 PM PHT</p>
+        <p>Average response time: 2 minutes</p>
+        <a href="javascript:void(0)" class="button button--primary" onclick="alert('Chat feature coming soon!')">Start Chat</a>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Special Programs Inquiries</h2>
+      
+      <div class="programs-contact">
+        <div class="program-contact">
+          <h3>BPSU Scholarship Program</h3>
+          <p>Contact: <a href="mailto:scholarship@yoonet.com.ph">scholarship@yoonet.com.ph</a></p>
+          <p>Coordinator: Ms. Maria Santos</p>
+        </div>
+        
+        <div class="program-contact">
+          <h3>City of Balanga Partnership</h3>
+          <p>Contact: <a href="mailto:community@yoonet.com.ph">community@yoonet.com.ph</a></p>
+          <p>Program Manager: Mr. Juan dela Cruz</p>
+        </div>
+        
+        <div class="program-contact">
+          <h3>Corporate Training Programs</h3>
+          <p>Contact: <a href="mailto:training@yoonet.com.ph">training@yoonet.com.ph</a></p>
+          <p>Training Director: Ms. Anna Reyes</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Map</h2>
+      <div class="map-placeholder framed" style="padding: 100px 40px; text-align: center;">
+        <p><strong>📍 Interactive Google Map</strong></p>
+        <p>Yoonet Philippines Office Location</p>
+        <a href="https://maps.google.com" target="_blank">Open in Google Maps →</a>
+      </div>
+    </section>
+
+    <section class="content-section framed">
+      <h2>Newsletter Signup</h2>
+      <h3>Stay Connected with Yoonet</h3>
+      <p>Get updates on new job openings, company events, and career tips.</p>
+      
+      <form class="newsletter-form" style="margin-top: 20px;">
+        <div class="form-group">
+          <label for="newsletter-email">Email Address *</label>
+          <input type="email" id="newsletter-email" name="email" required />
+        </div>
+        
+        <div class="form-submit">
+          <button type="submit" class="button button--primary">Subscribe</button>
+        </div>
+      </form>
+      
+      <p style="text-align: center; margin-top: 15px;">
+        <em>We respect your privacy and never spam</em>
+      </p>
+    </section>
+  </div>
+
+  <style>
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+
+    .contact-method {
+      padding: 20px;
+      border: 1px solid var(--accent);
+    }
+
+    .contact-method h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .contact-method p {
+      margin: 5px 0;
+    }
+
+    .contact-method a {
+      color: var(--color);
+      text-decoration: none;
+    }
+
+    .contact-method a:hover {
+      color: var(--accent);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 30px auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      background: var(--background);
+      border: 1px solid var(--accent);
+      color: var(--color);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+    }
+
+    .form-submit {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .faq-container h3 {
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .office-info h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .office-info h4 {
+      color: var(--accent);
+      margin: 20px 0 10px;
+    }
+
+    .programs-contact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+
+    .program-contact {
+      padding: 20px;
+      border: 1px solid var(--accent);
+    }
+
+    .program-contact h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .newsletter-form {
+      max-width: 400px;
+      margin: 20px auto;
+    }
+  </style>
+</BaseLayout>

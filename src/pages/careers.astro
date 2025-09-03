@@ -1,0 +1,574 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const applicationSteps = [
+  {
+    step: "1",
+    title: "Application",
+    timeline: "1 day",
+    description: "Submit your application online or walk in to our office. We review all applications within 24 hours and respond to everyone — yes or no."
+  },
+  {
+    step: "2", 
+    title: "Initial Screening",
+    timeline: "1 day",
+    description: "Quick phone or video call to discuss your experience and expectations. This is a conversation, not an interrogation. 30 minutes max."
+  },
+  {
+    step: "3",
+    title: "Skills Assessment",
+    timeline: "1 day",
+    description: "Role-specific assessments done at our office or online. We provide preparation materials in advance. No trick questions."
+  },
+  {
+    step: "4",
+    title: "Final Interview",
+    timeline: "1 day",
+    description: "Meet your potential manager and team. Tour our facilities. Ask all your questions. This is as much about you choosing us as us choosing you."
+  },
+  {
+    step: "5",
+    title: "Job Offer",
+    timeline: "1-2 days",
+    description: "If selected, receive your offer within 48 hours. Clear terms, no hidden conditions. Take up to one week to decide."
+  }
+];
+
+const jobs = [
+  {
+    id: "customer-success",
+    category: "Customer Service & Support",
+    title: "Customer Success Representative",
+    client: "Australian E-commerce Company",
+    schedule: "Monday-Friday, 6 AM - 3 PM",
+    salary: "₱18,000 - ₱25,000 + performance bonuses",
+    requirements: ["Good English communication", "Basic computer skills"],
+    nice: ["E-commerce experience", "Familiarity with Shopify"],
+    responsibilities: [
+      "Handle customer inquiries via email and chat",
+      "Process orders and returns",
+      "Resolve customer complaints with empathy",
+      "Maintain customer satisfaction scores above 90%"
+    ]
+  },
+  {
+    id: "tech-support",
+    category: "Customer Service & Support",
+    title: "Technical Support Specialist",
+    client: "New Zealand Software Company",
+    schedule: "Monday-Friday, 5 AM - 2 PM",
+    salary: "₱22,000 - ₱30,000 + bonuses",
+    requirements: ["Technical aptitude", "Problem-solving skills"],
+    nice: ["IT degree or certification"],
+    responsibilities: [
+      "Provide software troubleshooting support",
+      "Guide users through technical solutions",
+      "Document issues and resolutions",
+      "Escalate complex problems appropriately"
+    ]
+  },
+  {
+    id: "admin-assistant",
+    category: "Administrative & Finance",
+    title: "Administrative Assistant",
+    client: "Australian Beauty & Retail Business",
+    schedule: "Monday-Friday, 7 AM - 4 PM",
+    salary: "₱20,000 - ₱28,000",
+    requirements: ["Attention to detail", "MS Office proficiency"],
+    nice: ["VA experience", "Retail knowledge"],
+    responsibilities: [
+      "Manage calendars and appointments",
+      "Process invoices and purchase orders",
+      "Coordinate with suppliers and customers",
+      "Prepare reports and presentations"
+    ]
+  },
+  {
+    id: "accounting-support",
+    category: "Administrative & Finance",
+    title: "Accounting Support Specialist",
+    client: "Multiple ANZ Clients",
+    schedule: "Flexible day shift",
+    salary: "₱25,000 - ₱35,000",
+    requirements: ["Accounting degree or equivalent experience"],
+    nice: ["Xero/QuickBooks experience"],
+    responsibilities: [
+      "Bookkeeping and data entry",
+      "Accounts payable/receivable processing",
+      "Bank reconciliations",
+      "Financial report preparation"
+    ]
+  },
+  {
+    id: "digital-marketing",
+    category: "Digital & Creative",
+    title: "Digital Marketing Coordinator",
+    client: "Australian Marketing Agency",
+    schedule: "Monday-Friday, 9 AM - 6 PM",
+    salary: "₱22,000 - ₱32,000",
+    requirements: ["Social media savvy", "Creative mindset"],
+    nice: ["Graphic design skills", "Marketing degree"],
+    responsibilities: [
+      "Manage social media accounts",
+      "Create content calendars",
+      "Design basic graphics using Canva",
+      "Monitor campaign performance"
+    ]
+  },
+  {
+    id: "content-writer",
+    category: "Digital & Creative",
+    title: "Content Writer",
+    client: "New Zealand Media Company",
+    schedule: "Flexible hours",
+    salary: "₱20,000 - ₱30,000",
+    requirements: ["Excellent English writing skills"],
+    nice: ["SEO knowledge", "Journalism background"],
+    responsibilities: [
+      "Write blog posts and articles",
+      "Edit and proofread content",
+      "Research industry topics",
+      "Optimise content for search engines"
+    ]
+  }
+];
+
+const comparisonTable = [
+  { feature: "Work Week", yoonet: "5 days", typical: "6 days" },
+  { feature: "Commute", yoonet: "Local Balanga", typical: "Manila traffic" },
+  { feature: "Team Size", yoonet: "80+ (family feel)", typical: "1000+ (just a number)" },
+  { feature: "Management Access", yoonet: "Open door", typical: "Multiple layers" },
+  { feature: "Promotion Timeline", yoonet: "Merit-based (6 months+)", typical: "Tenure-based (2 years+)" },
+  { feature: "Training", yoonet: "Continuous & free", typical: "One-time only" },
+  { feature: "Culture", yoonet: "Yabang-free", typical: "Corporate politics" },
+  { feature: "Community Impact", yoonet: "Direct local investment", typical: "None" }
+];
+
+const applicationTips = {
+  dos: [
+    "Keep it to 2 pages maximum",
+    "Highlight communication skills",
+    "Include any customer service experience",
+    "List computer skills and typing speed",
+    "Mention availability and preferred schedule"
+  ],
+  donts: [
+    "Don't include a photo (we don't judge on looks)",
+    "Don't lie about experience (we verify)",
+    "Don't use fancy formats (simple is best)",
+    "Don't forget contact information",
+    "Don't submit a generic resume"
+  ],
+  interview: [
+    "Research Australia/New Zealand basics",
+    "Prepare examples of problem-solving",
+    "Dress smart casual (no need for suits)",
+    "Arrive 15 minutes early",
+    "Bring questions about the role",
+    "Be yourself — we hire personalities, not robots"
+  ]
+};
+---
+
+<BaseLayout title="Careers - Join Yoonet PH">
+  <div class="page">
+    <h1>Your Future Starts Today</h1>
+    <p class="subtitle">Join a company that invests in your growth and celebrates your success</p>
+
+    <section class="content-section framed">
+      <h2>The Yoonet Application Journey</h2>
+      <h3>Simple, Transparent, Respectful</h3>
+      
+      <p>We know job hunting is stressful. That's why we've made our application process clear, quick, and candidate-friendly. No endless waiting. No ghosting. No surprise requirements.</p>
+      
+      <h3>Our 5-Step Process:</h3>
+      
+      <div class="application-steps">
+        {applicationSteps.map((step) => (
+          <div class="step-card">
+            <div class="step-header">
+              <span class="step-number">Step {step.step}: {step.title}</span>
+              <span class="step-timeline">({step.timeline})</span>
+            </div>
+            <p>{step.description}</p>
+          </div>
+        ))}
+      </div>
+      
+      <p style="text-align: center; margin-top: 30px;">
+        <strong>Total Time: 5-7 business days from application to offer</strong>
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>Current Open Positions</h2>
+      
+      {Object.entries(
+        jobs.reduce((acc, job) => {
+          if (!acc[job.category]) acc[job.category] = [];
+          acc[job.category].push(job);
+          return acc;
+        }, {})
+      ).map(([category, categoryJobs]) => (
+        <div class="job-category-section">
+          <h3>{category}</h3>
+          
+          {categoryJobs.map((job) => (
+            <div class="job-card" id={job.id}>
+              <h4>{job.title}</h4>
+              
+              <div class="job-meta">
+                <p><strong>Client:</strong> {job.client}</p>
+                <p><strong>Schedule:</strong> {job.schedule}</p>
+                <p><strong>Salary Range:</strong> {job.salary}</p>
+              </div>
+              
+              <div class="job-details">
+                <div class="job-requirements">
+                  <h5>Requirements:</h5>
+                  <ul>
+                    {job.requirements.map((req) => (
+                      <li>{req}</li>
+                    ))}
+                  </ul>
+                  
+                  {job.nice && (
+                    <>
+                      <h5>Nice to Have:</h5>
+                      <ul>
+                        {job.nice.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+                
+                <div class="job-responsibilities">
+                  <h5>What You'll Do:</h5>
+                  <ul>
+                    {job.responsibilities.map((resp) => (
+                      <li>{resp}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="job-apply">
+                <a href="/contact/" class="button button--primary">Apply Now →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+      
+      <div class="leadership-positions" style="margin-top: 40px;">
+        <h3>Leadership Opportunities</h3>
+        
+        <div class="leader-job-preview">
+          <h4>Team Leader - Customer Service</h4>
+          <p>Experience Required: 2+ years BPO experience</p>
+          <p>Salary Range: ₱35,000 - ₱45,000</p>
+          <p>Direct Reports: 10-15 team members</p>
+          <a href="/contact/">View Details →</a>
+        </div>
+        
+        <div class="leader-job-preview">
+          <h4>Quality Analyst</h4>
+          <p>Experience Required: 1+ year BPO experience</p>
+          <p>Salary Range: ₱28,000 - ₱38,000</p>
+          <p>Focus: Process improvement and training</p>
+          <a href="/contact/">View Details →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Why Choose Yoonet?</h2>
+      <h3>Compare Us to Other BPOs</h3>
+      
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Yoonet</th>
+              <th>Typical BPO</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonTable.map((row) => (
+              <tr>
+                <td>{row.feature}</td>
+                <td class="highlight">{row.yoonet}</td>
+                <td>{row.typical}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section framed">
+      <h2>Application Tips</h2>
+      <h3>Stand Out From the Crowd</h3>
+      
+      <div class="tips-container">
+        <div class="tips-section">
+          <h4>Resume Dos:</h4>
+          <ul>
+            {applicationTips.dos.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </div>
+        
+        <div class="tips-section">
+          <h4>Resume Don'ts:</h4>
+          <ul>
+            {applicationTips.donts.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </div>
+        
+        <div class="tips-section">
+          <h4>Interview Success Tips:</h4>
+          <ul>
+            {applicationTips.interview.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Quick Apply</h2>
+      
+      <div class="quick-apply-form framed">
+        <form>
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="position">Position Interested In *</label>
+            <select id="position" name="position" required>
+              <option value="">Select a position...</option>
+              {jobs.map((job) => (
+                <option value={job.id}>{job.title}</option>
+              ))}
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="resume">Upload Resume *</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Cover Letter / Message (Optional)</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+          
+          <div class="form-submit">
+            <button type="submit" class="button button--primary">Submit Application</button>
+          </div>
+        </form>
+      </div>
+      
+      <div class="walk-in-info" style="text-align: center; margin-top: 40px;">
+        <h3>Walk-In Application Hours</h3>
+        <p><strong>Monday to Friday: 9 AM - 5 PM</strong></p>
+        <p>No appointment needed. Bring your resume and valid ID.</p>
+        <p style="margin-top: 20px;">
+          <strong>Can't make it during office hours?</strong><br />
+          Email us at <a href="mailto:careers@yoonet.com.ph">careers@yoonet.com.ph</a> to schedule an evening or weekend interview.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .application-steps {
+      margin: 30px 0;
+    }
+
+    .step-card {
+      margin: 20px 0;
+      padding: 20px;
+      border-left: 3px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 5%, transparent);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .step-number {
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .step-timeline {
+      opacity: 0.7;
+    }
+
+    .job-category-section {
+      margin: 40px 0;
+    }
+
+    .job-category-section h3 {
+      color: var(--accent);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .job-card {
+      margin: 30px 0;
+      padding: 30px;
+      border: 2px solid var(--accent);
+    }
+
+    .job-card h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .job-meta {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .job-meta p {
+      margin: 5px 0;
+    }
+
+    .job-details {
+      margin: 20px 0;
+    }
+
+    .job-details h5 {
+      color: var(--accent);
+      margin: 15px 0 10px;
+    }
+
+    .job-apply {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .leader-job-preview {
+      padding: 20px;
+      margin: 20px 0;
+      border: 1px solid var(--accent);
+    }
+
+    .leader-job-preview h4 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .comparison-table {
+      overflow-x: auto;
+      margin: 30px 0;
+    }
+
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 10px;
+      text-align: left;
+      border: 1px solid var(--accent);
+    }
+
+    .comparison-table th {
+      background: var(--accent);
+      color: var(--background);
+    }
+
+    .comparison-table .highlight {
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .tips-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .tips-section h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+
+    .quick-apply-form {
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      background: var(--background);
+      border: 1px solid var(--accent);
+      color: var(--color);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+    }
+
+    .form-submit {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .walk-in-info h3 {
+      color: var(--accent);
+      margin-bottom: 15px;
+    }
+  </style>
+</BaseLayout>

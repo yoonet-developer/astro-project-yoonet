@@ -1,0 +1,21 @@
+---
+export interface Props {
+  stats: Array<{
+    number: string;
+    label: string;
+    description: string;
+  }>;
+}
+
+const { stats } = Astro.props;
+---
+
+<div class="stats-grid">
+  {stats.map((stat) => (
+    <div class="stat-card framed">
+      <div class="stat-number">{stat.number}</div>
+      <div class="stat-label">{stat.label}</div>
+      <div class="stat-description">{stat.description}</div>
+    </div>
+  ))}
+</div>
